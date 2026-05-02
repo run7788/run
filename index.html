@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 关键：移动端视口设置，禁止用户缩放 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="keywords" content="IQ测试,智商测试,在线智力测试">
+    <meta name="description" content="国内权威IQ测试，30分钟完成33道题">
+    <title>IQ智商测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent; /* 去除点击高亮 */
+        }
+
+        /* 禁止文字选中，提升体验 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: #f7f8fa;
+            color: #1d2129;
+            line-height: 1.5;
+            padding-bottom: 40px;
+            -webkit-user-select: none;
+            user-select: none;
+            overflow-x: hidden;
+        }
+
+        /* 顶部导航 */
+        header {
+            background-color: #ffffff;
+            padding: 0 16px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 700;
+            color: #165DFF;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            color: #86909c;
+            text-decoration: none;
+            font-size: 13px;
+            margin-left: 16px;
+            display: none; /* 移动端隐藏多余导航 */
+        }
+
+        /* 主容器 */
+        .container {
+            padding: 16px;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        /* 测试说明卡片 */
+        .intro-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px 16px;
+            margin-bottom: 16px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .intro-card h1 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .intro-card .tip {
+            color: #86909c;
+            font-size: 13px;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        /* 计时模块 */
+        .timer-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .timer-display {
+            font-size: 32px;
+            font-weight: 700;
+            color: #165DFF;
+            font-variant-numeric: tabular-nums;
+            min-width: 100px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 24px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 44px; /* 移动端最小点击高度 */
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #165DFF 0%, #4080FF 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(22, 93, 255, 0.25);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.96);
+            opacity: 0.9;
+        }
+
+        .btn-primary:disabled {
+            background: #c9cdd4;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .btn-block {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            margin-top: 16px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        /* 题目卡片 */
+        .question-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 18px 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        .question-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1d2129;
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+
+        .question-title .num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #165DFF 0%, #4080FF 100%);
+            color: #ffffff;
+            border-radius: 50%;
+            margin-right: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        /* 选项样式 - 移动端优化 */
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 15px;
+            color: #4e5969;
+            padding: 12px 0;
+            min-height: 44px;
+            border-bottom: 1px solid #f2f3f5;
+            transition: background-color 0.15s;
+        }
+
+        .option-item:last-child {
+            border-bottom: none;
+        }
+
+        .option-item:active {
+            background-color: #f7f8fa;
+            margin: 0 -16px;
+            padding: 12px 16px;
+        }
+
+        .option-item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            accent-color: #165DFF;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* 输入框样式 - 移动端优化 */
+        .input-box {
+            margin-top: 12px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e5e6eb;
+            border-radius: 8px;
+            font-size: 16px; /* 防止iOS缩放 */
+            color: #1d2129;
+            background-color: #f7f8fa;
+            min-height: 48px;
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        .input-box input:focus {
+            outline: none;
+            border-color: #165DFF;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(22, 93, 255, 0.1);
+        }
+
+        /* 图形题样式 */
+        .graph-group {
+            margin: 14px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .graph-item {
+            font-size: 22px;
+            font-weight: 600;
+            color: #1d2129;
+        }
+
+        .graph-options {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* 结果模态框 - 移动端全屏优化 */
+        .modal-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: flex-end; /* 从底部弹出 */
+            justify-content: center;
+            z-index: 1000;
+            padding: 0;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-mask.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            border-radius: 20px 20px 0 0;
+            width: 100%;
+            max-height: 90vh;
+            padding: 24px 20px 34px;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.3s ease;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .iq-result {
+            text-align: center;
+            font-size: 56px;
+            font-weight: 800;
+            color: #165DFF;
+            margin: 16px 0 8px;
+            background: linear-gradient(135deg, #165DFF 0%, #4080FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .result-info {
+            font-size: 14px;
+            color: #86909c;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .result-level {
+            background-color: #f7f8fa;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 13px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* 底部说明 */
+        .footer-tip {
+            text-align: center;
+            color: #c9cdd4;
+            font-size: 12px;
+            margin-top: 20px;
+            padding: 0 20px;
+        }
+
+        /* 安全区域适配(iPhone X+) */
+        @supports (padding-bottom: env(safe-area-inset-bottom)) {
+            body {
+                padding-bottom: calc(40px + env(safe-area-inset-bottom));
+            }
+            .btn-block {
+                margin-bottom: env(safe-area-inset-bottom);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header>
+        <span class="logo">IQ 智商测试</span>
+        <nav>
+            <span style="font-size:12px; color:#86909c;">共33题</span>
+        </nav>
+    </header>
+
+    <!-- 主内容区 -->
+    <div class="container">
+        <!-- 说明与计时区 -->
+        <div class="intro-card">
+            <h1>专业智商测试</h1>
+            <p class="tip">为保证准确性，请在30分钟内完成<br>点击下方按钮开始计时</p>
+            <div class="timer-box">
+                <div class="timer-display" id="timer">00:00</div>
+                <button class="btn btn-primary" id="startTimerBtn" onclick="startclock()">开始计时</button>
+            </div>
+        </div>
+
+        <!-- 测试题目表单 -->
+        <form id="testForm" autocomplete="off">
+            <!-- 第1题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">1</span>
+                    选出不同类的一项：
+                </p>
+                <div class="options-group">
+                    <label class="option-item">
+                        <input type="radio" name="q1" value="A">
+                        A. 蛇
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q1" value="B">
+                        B. 大树
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q1" value="C">
+                        C. 老虎
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第2题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">2</span>
+                    在下列分数中，选出不同类的一项：
+                </p>
+                <div class="options-group">
+                    <label class="option-item">
+                        <input type="radio" name="q2" value="A">
+                        A. 3/5
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q2" value="B">
+                        B. 3/7
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q2" value="C">
+                        C. 3/9
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第3题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">3</span>
+                    男孩对男子，正如女孩对：
+                </p>
+                <div class="options-group">
+                    <label class="option-item">
+                        <input type="radio" name="q3" value="A">
+                        A. 青年
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q3" value="B">
+                        B. 孩子
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q3" value="C">
+                        C. 夫人
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q3" value="D">
+                        D. 姑娘
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q3" value="E">
+                        E. 妇女
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第4题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">4</span>
+                    如果笔相对于写字，那么书相对于：
+                </p>
+                <div class="options-group">
+                    <label class="option-item">
+                        <input type="radio" name="q4" value="A">
+                        A. 娱乐
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q4" value="B">
+                        B. 阅读
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q4" value="C">
+                        C. 学文化
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q4" value="D">
+                        D. 解除疲劳
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第5题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">5</span>
+                    马之于马厩，正如人之于：
+                </p>
+                <div class="options-group">
+                    <label class="option-item">
+                        <input type="radio" name="q5" value="A">
+                        A. 牛棚
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q5" value="B">
+                        B. 马车
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q5" value="C">
+                        C. 房屋
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q5" value="D">
+                        D. 农场
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q5" value="E">
+                        E. 楼房
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第6题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">6</span>
+                    "2 8 14 20 ___" 请写出 "___"处的数字
+                </p>
+                <div class="input-box">
+                    <input type="text" name="T6" maxlength="10" placeholder="请输入答案">
+                </div>
+            </div>
+
+            <!-- 第7题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">7</span>
+                    "生活 水里 鱼 在" 可以组成一个正确的句子吗？
+                </p>
+                <div class="options-group">
+                    <label class="option-item">
+                        <input type="radio" name="q7" value="A">
+                        A. 是
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q7" value="B">
+                        B. 否
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第8题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">8</span>
+                    "球棒 的 用来 是 棒球 打" 可以组成一个正确的句子吗？
+                </p>
+                <div class="options-group">
+                    <label class="option-item">
+                        <input type="radio" name="q8" value="A">
+                        A. 是
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q8" value="B">
+                        B. 否
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第9题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">9</span>
+                    动物学家与社会学家对应，正如动物与____相对。
+                </p>
+                <div class="options-group">
+                    <label class="option-item">
+                        <input type="radio" name="q9" value="A">
+                        A. 人类
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q9" value="B">
+                        B. 问题
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q9" value="C">
+                        C. 社会
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q9" value="D">
+                        D. 社会学
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第10题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">10</span>
+                    如果所有的妇女都有大衣，那么漂亮的妇女会有：
+                </p>
+                <div class="options-group">
+                    <label class="option-item">
+                        <input type="radio" name="q10" value="A">
+                        A. 更多的大衣
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q10" value="B">
+                        B. 时髦的大衣
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q10" value="C">
+                        C. 大衣
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q10" value="D">
+                        D. 昂贵的大衣
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第11题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">11</span>
+                    "1 3 2 4 6 5 7 ___" 请写出"____"处的数字
+                </p>
+                <div class="input-box">
+                    <input type="text" name="T11" maxlength="10" placeholder="请输入答案">
+                </div>
+            </div>
+
+            <!-- 第12题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">12</span>
+                    南之于西北，正如西之于：
+                </p>
+                <div class="options-group">
+                    <label class="option-item">
+                        <input type="radio" name="q12" value="A">
+                        A. 西北
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q12" value="B">
+                        B. 东北
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q12" value="C">
+                        C. 西南
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q12" value="D">
+                        D. 东南
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第13题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">13</span>
+                    找出不同类的一项：
+                </p>
+                <div class="options-group">
+                    <label class="option-item">
+                        <input type="radio" name="q13" value="A">
+                        A. 铁锅
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q13" value="B">
+                        B. 小勺
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q13" value="C">
+                        C. 米饭
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q13" value="D">
+                        D. 碟子
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第14题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">14</span>
+                    "9 7 8 6 7 5 ___" 请写出"___"处的数字
+                </p>
+                <div class="input-box">
+                    <input type="text" name="T14" maxlength="10" placeholder="请输入答案">
+                </div>
+            </div>
+
+            <!-- 第15题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">15</span>
+                    找出不同类的一项：
+                </p>
+                <div class="options-group">
+                    <label class="option-item">
+                        <input type="radio" name="q15" value="A">
+                        A. 写字台
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q15" value="B">
+                        B. 沙发
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q15" value="C">
+                        C. 电视
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q15" value="D">
+                        D. 桌布
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第16题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">16</span>
+                    下图中紧接的图形应是下面哪个：<br>
+                    <span style="font-weight:400; font-size:20px; margin-top:8px; display:block;">X : □ | ○ : ?</span>
+                </p>
+                <div class="options-group">
+                    <label class="option-item">
+                        <input type="radio" name="q16" value="A">
+                        A. —
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q16" value="B">
+                        B. <
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q16" value="C">
+                        C. △
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q16" value="D">
+                        D. □
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第17题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">17</span>
+                    961 (25) 432<br>
+                    932 (___) 731<br>
+                    请写出"___"处的数字
+                </p>
+                <div class="input-box">
+                    <input type="text" name="T17" maxlength="10" placeholder="请输入答案">
+                </div>
+            </div>
+
+            <!-- 第18题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">18</span>
+                    "XOOOOXXOOOXXX" 后面应该填什么？
+                </p>
+                <div class="options-group">
+                    <label class="option-item">
+                        <input type="radio" name="q18" value="A">
+                        A. XOO
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q18" value="B">
+                        B. OOX
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q18" value="C">
+                        C. XOX
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q18" value="D">
+                        D. OXX
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第19题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">19</span>
+                    望子成龙的家长往往____苗助长
+                </p>
+                <div class="options-group">
+                    <label class="option-item">
+                        <input type="radio" name="q19" value="A">
+                        A. 揠
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q19" value="B">
+                        B. 堰
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q19" value="C">
+                        C. 偃
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第20题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">20</span>
+                    填上空缺的词：<br>
+                    金黄的头发 (黄山) 刀山火海<br>
+                    赞美人生 (____) 卫国战争
+                </p>
+                <div class="input-box">
+                    <input type="text" name="T20" maxlength="10" placeholder="请输入答案">
+                </div>
+            </div>
+
+            <!-- 第21题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">21</span>
+                    选出不同类的一项：
+                </p>
+                <div class="options-group">
+                    <label class="option-item">
+                        <input type="radio" name="q21" value="A">
+                        A. 地板
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q21" value="B">
+                        B. 壁橱
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q21" value="C">
+                        C. 窗户
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q21" value="D">
+                        D. 窗帘
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第22题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">22</span>
+                    "1 8 27 ___" 请写出"___"处的数字
+                </p>
+                <div class="input-box">
+                    <input type="text" name="T22" maxlength="10" placeholder="请输入答案">
+                </div>
+            </div>
+
+            <!-- 第23题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">23</span>
+                    填上空缺的词：<br>
+                    罄竹难书 (书法) 无法无天<br>
+                    作奸犯科 (____) 教学相长
+                </p>
+                <div class="input-box">
+                    <input type="text" name="T23" maxlength="10" placeholder="请输入答案">
+                </div>
+            </div>
+
+            <!-- 第24题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">24</span>
+                    在括号内填上一个字，使其与前后都能组成词：<br>
+                    款(____)样
+                </p>
+                <div class="input-box">
+                    <input type="text" name="T24" maxlength="10" placeholder="请输入答案">
+                </div>
+            </div>
+
+            <!-- 第25题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">25</span>
+                    填入空缺的字母：<br>
+                    B F K Q ____
+                </p>
+                <div class="input-box">
+                    <input type="text" name="T25" maxlength="2" placeholder="请输入答案">
+                </div>
+            </div>
+
+            <!-- 第26题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">26</span>
+                    填入空缺的数字：<br>
+                    16 (96) 12<br>
+                    10 (____) 15
+                </p>
+                <div class="input-box">
+                    <input type="text" name="T26" maxlength="10" placeholder="请输入答案">
+                </div>
+            </div>
+
+            <!-- 第27题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">27</span>
+                    找出不同类的一项：
+                </p>
+                <div class="options-group">
+                    <label class="option-item">
+                        <input type="radio" name="q27" value="A">
+                        A. 斑马
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q27" value="B">
+                        B. 军马
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q27" value="C">
+                        C. 赛马
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q27" value="D">
+                        D. 骏马
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q27" value="E">
+                        E. 驸马
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第28题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">28</span>
+                    在括号内填上一个字，使其与前后都能组成词：<br>
+                    祭(____)定
+                </p>
+                <div class="input-box">
+                    <input type="text" name="T28" maxlength="10" placeholder="请输入答案">
+                </div>
+            </div>
+
+            <!-- 第29题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">29</span>
+    在括号内填入一个字，使之既有前一个词的意思，又有后一个词的意思：<br>
+                    顶部(____)震荡
+                </p>
+                <div class="input-box">
+                    <input type="text" name="T29" maxlength="10" placeholder="请输入答案">
+                </div>
+            </div>
+
+            <!-- 第30题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">30</span>
+                    填入空缺的数字：65 37 17 (____)
+                </p>
+                <div class="input-box">
+                    <input type="text" name="T30" maxlength="10" placeholder="请输入答案">
+                </div>
+            </div>
+
+            <!-- 第31题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">31</span>
+                    填入空缺的数字：<br>
+                    41 (28) 27<br>
+                    83 (____) 65
+                </p>
+                <div class="input-box">
+                    <input type="text" name="T31" maxlength="10" placeholder="请输入答案">
+                </div>
+            </div>
+
+            <!-- 第32题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">32</span>
+                    图形推理：观察规律，选出"？"处的图形（提示：方向）
+                </p>
+                <div class="options-group">
+                    <label class="option-item">
+                        <input type="radio" name="q32" value="A">
+                        A. ←
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q32" value="B">
+                        B. →
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q32" value="C">
+                        C. ↖
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="q32" value="D">
+                        D. ↘
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第33题 -->
+            <div class="question-card">
+                <p class="question-title">
+                    <span class="num">33</span>
+                    填上空缺的字母：<br>
+                    C F I<br>
+                    D H L<br>
+                    E J (____)
+                </p>
+                <div class="input-box">
+                    <input type="text" name="T33" maxlength="2" placeholder="请输入答案">
+                </div>
+            </div>
+
+            <!-- 提交按钮 -->
+            <button type="button" class="btn btn-primary btn-block" onclick="calculate()">查看我的 IQ 得分</button>
+        </form>
+
+        <p class="footer-tip">本测试仅供娱乐参考 · 建议在30分钟内完成</p>
+    </div>
+
+    <!-- 结果模态框 -->
+    <div class="modal-mask" id="resultModal">
+        <div class="modal-content">
+            <h2 class="modal-title">🎉 测试完成！</h2>
+            <p class="result-info" id="useTime">您所用的时间：00:00</p>
+            <div class="iq-result" id="iqValue">0</div>
+            <div class="result-level">
+                <strong>智商等级参考：</strong><br>
+                70以下 · 智力偏低<br>
+                70-89 · 智力中下<br>
+                90-99 · 智力中等<br>
+                100-109 · 智力中上<br>
+                110-119 · 智力优秀<br>
+                120-129 · 智力非常优秀<br>
+                130+ · 天才
+            </div>
+            <button class="btn btn-primary btn-block" onclick="closeModal()">关闭</button>
+        </div>
+    </div>
+
+    <script>
+        // 计时相关变量
+        let timerID = null;
+        let timerRunning = false;
+        let startday = new Date();
+        let clockStart = startday.getTime();
+        let useTime = "00:00";
+
+        // 防止双击缩放
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+            let now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+
+        // 初始化秒表
+        function initStopwatch() {
+            let myTime = new Date();
+            return ((myTime.getTime() - clockStart)/1000);
+        }
+
+        // 停止计时
+        function stopclock() {
+            if(timerRunning) {
+                clearTimeout(timerID);
+            }
+            timerRunning = false;
+        }
+
+        // 显示时间
+        function showtime() {
+            let tSecs = Math.round(initStopwatch());
+            let iSecs = tSecs % 60;
+            let iMins = Math.round((tSecs-30)/60);
+            let sSecs ="" + ((iSecs > 9) ? iSecs :"0" + iSecs);
+            let sMins ="" + ((iMins > 9) ? iMins :"0" + iMins);
+            document.getElementById("timer").innerText = sMins+":"+sSecs;
+            useTime = sMins+":"+sSecs;
+            timerID = setTimeout("showtime()",1000);
+            timerRunning = true;
+        }
+
+        // 开始计时
+        function startclock() {
+            stopclock();
+            startday = new Date();
+            clockStart = startday.getTime();
+            showtime();
+            document.getElementById("startTimerBtn").disabled = true;
+            document.getElementById("startTimerBtn").innerText = "计时中...";
+        }
+
+        // 计算IQ得分
+        function calculate() {
+            // 收起键盘
+            document.activeElement.blur();
+            
+            let form = document.getElementById("testForm");
+            let storea = 0;
+
+            // 简化的判分逻辑 (与原版一致)
+            try {
+                if(form.q1.value == "B") storea += 1;
+                if(form.q2.value == "C") storea += 1;
+                if(form.q3.value == "E") storea += 1;
+                if(form.q4.value == "B") storea += 1;
+                if(form.q5.value == "C") storea += 1;
+                if(form.T6.value == "26") storea += 2;
+                if(form.q7.value == "A") storea += 1;
+                if(form.q8.value == "A") storea += 1;
+                if(form.q9.value == "C") storea += 1;
+                if(form.q10.value == "C") storea += 1;
+                if(form.T11.value == "9") storea += 1;
+                if(form.q12.value == "D") storea += 1;
+                if(form.q13.value == "C") storea += 1;
+                if(form.T14.value == "6") storea += 1;
+                if(form.q15.value == "D") storea += 1;
+                if(form.q16.value == "C") storea += 1;
+                if(form.T17.value == "36") storea += 1;
+                if(form.q18.value == "B") storea += 1;
+                if(form.q19.value == "A") storea += 1;
+                if(form.T20.value == "美国") storea += 2;
+                if(form.q21.value == "D") storea += 2;
+                if(form.T22.value == "64") storea += 2;
+                if(form.T23.value == "科学") storea += 2;
+                if(form.T24.value == "式") storea += 1;
+                if(form.T25.value.toUpperCase() == "X") storea += 1;
+                if(form.T26.value == "75") storea += 1;
+                if(form.q27.value == "E") storea += 1;
+                if(form.T28.value == "奠") storea += 1;
+                if(form.T29.value == "颠") storea += 1;
+                if(form.T30.value == "5") storea += 1;
+                if(form.T31.value == "36") storea += 2;
+                if(form.q32.value == "C") storea += 2;
+                if(form.T33.value.toUpperCase() == "O") storea += 1;
+            } catch(e) {
+                // 忽略未答题目的错误
+            }
+
+            // 计算IQ值
+            let iqvalue = 0;
+            const iqMap = {
+                1:20, 2:30, 3:40, 4:50, 5:60, 6:65, 7:65, 8:67, 9:67, 10:68,
+                11:70, 12:72, 13:74, 14:75, 15:80, 16:83, 17:85, 18:88, 19:89, 20:90,
+                21:93, 22:95, 23:100, 24:105, 25:108, 26:110, 27:111, 28:114, 29:115, 30:120,
+                31:122, 32:125, 33:127, 34:128, 35:130, 36:135, 37:140, 38:143, 39:145, 40:150
+            };
+            iqvalue = iqMap[storea] || (storea > 40 ? 150 : 20);
+
+            // 显示结果
+            document.getElementById("iqValue").innerText = iqvalue;
+            document.getElementById("useTime").innerText = "您所用的时间：" + useTime;
+            document.getElementById("resultModal").classList.add("show");
+
+            // 停止计时
+            stopclock();
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById("resultModal").classList.remove("show");
+        }
+
+        // 点击遮罩关闭模态框
+        document.getElementById("resultModal").addEventListener("click", function(e) {
+            if(e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
