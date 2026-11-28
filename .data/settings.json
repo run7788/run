@@ -124,7 +124,11 @@
       "cardForeground": null,
       "foreground": null,
       "muted": null,
-      "mutedForeground": null,
+      "mutedForeground": [
+        181,
+        24,
+        50
+      ],
       "primary": null,
       "primaryForeground": null,
       "secondary": null,
@@ -142,7 +146,11 @@
       "cardForeground": null,
       "foreground": null,
       "muted": null,
-      "mutedForeground": null,
+      "mutedForeground": [
+        181,
+        24,
+        50
+      ],
       "primary": null,
       "primaryForeground": null,
       "secondary": null,
