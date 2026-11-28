@@ -151,7 +151,7 @@
   "canvasManagerSortMode": "updated",
   "autoUpdate": true,
   "canvasGridVisible": true,
-  "primaryModel": "note-gen-chat",
+  "primaryModel": "d008b22a-c2b7-452b-8125-aed389111207",
   "giteaCustomUrl": "",
   "speechToTextMode": "auto"
 }
