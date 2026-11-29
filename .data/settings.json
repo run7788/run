@@ -1,5 +1,6 @@
 {
-  "canvasGridVisible": true,
+  "fixedRecordTagId": null,
+  "webSearch.provider": "auto",
   "recommendedSkillsCache": {
     "content": {
       "schemaVersion": 1,
@@ -112,18 +113,74 @@
     },
     "versionCode": 101
   },
-  "webSearch.providerOrder": [
-    "tavily",
-    "brave",
-    "exa",
-    "zhipu",
-    "keenable"
-  ],
   "editorSourceWrap": true,
-  "editorLineHeight": "comfortable",
-  "editorViewMode": "visual",
+  "commitModel": "note-gen-chat",
+  "enableOutline": false,
+  "canvasDefaultZoom": 1,
+  "canvasManagerViewMode": "grid",
   "recordCompletionBehavior": "highlight",
+  "outlinePlacement": "editor",
+  "fileManagerTextSize": "sm",
+  "completionModel": "note-gen-chat",
+  "agentSystemPromptExtension": "",
+  "darkMode": "system",
+  "speechToTextMode": "auto",
+  "wikiSemanticSearchEnabled": false,
+  "recordSaveTargetMode": "current",
   "canvasManagerSortMode": "updated",
+  "recordToolbarConfig": [
+    {
+      "enabled": true,
+      "id": "text",
+      "order": 0
+    },
+    {
+      "enabled": true,
+      "id": "recording",
+      "order": 1
+    },
+    {
+      "enabled": true,
+      "id": "scan",
+      "order": 2
+    },
+    {
+      "enabled": true,
+      "id": "image",
+      "order": 3
+    },
+    {
+      "enabled": true,
+      "id": "link",
+      "order": 4
+    },
+    {
+      "enabled": true,
+      "id": "file",
+      "order": 5
+    },
+    {
+      "enabled": true,
+      "id": "todo",
+      "order": 6
+    }
+  ],
+  "canvasWheelBehavior": "zoom",
+  "ragGlobalSemanticSearchEnabled": false,
+  "canvasGridGap": 20,
+  "githubCustomImageRepo": "",
+  "gitlabCustomUrl": "",
+  "enableImageRecognition": true,
+  "showSourceLineNumbers": true,
+  "sttModel": "note-gen-free-note-gen-stt",
+  "markDescModel": "note-gen-chat",
+  "jsdelivr": true,
+  "editorViewMode": "visual",
+  "primaryModel": "d008b22a-c2b7-452b-8125-aed389111207",
+  "giteaInstanceType": "gitea.com",
+  "showMobileEditorToolbar": true,
+  "canvasGridStyle": "dots",
+  "webSearch.basicEnabled": true,
   "templateList": [
     {
       "content": "整理成一篇详细完整的笔记。\n满足以下格式要求：\n- 如果是代码，必须完整保留，不要随意生成。\n- 文字复制的内容尽量不要修改，只处理格式化后的内容。",
@@ -140,21 +197,31 @@
       "title": "周报"
     }
   ],
-  "gitlabCustomUrl": "",
-  "rerankingModel": "",
-  "ragGlobalSemanticSearchEnabled": false,
-  "showEditorStats": true,
-  "sttModel": "note-gen-free-note-gen-stt",
-  "autoUpdate": true,
-  "wikiSemanticSearchEnabled": false,
-  "giteaCustomUrl": "",
+  "gitlabInstanceType": "gitlab.com",
+  "placeholderModel": "",
+  "audioModel": "",
+  "codeTheme": "github",
+  "editorContentWidth": "full",
+  "language": "简体中文",
   "canvasSnapToGrid": false,
-  "giteaInstanceType": "gitea.com",
-  "jsdelivr": true,
-  "canvasInsertBehavior": "select",
+  "webSearch.providerOrder": [
+    "tavily",
+    "brave",
+    "exa",
+    "zhipu",
+    "keenable"
+  ],
+  "recordSortMode": "newest",
+  "previewTheme": "github",
+  "editorModel": "",
+  "showEditorUndoRedo": true,
+  "embeddingModel": "note-gen-embedding",
+  "editorLineHeight": "comfortable",
+  "recordViewMode": "list",
   "outlinePosition": "right",
-  "enableImageRecognition": true,
-  "fixedRecordTagId": null,
+  "imageMethodModel": "",
+  "giteaCustomUrl": "",
+  "canvasMinimapVisible": true,
   "customThemeColors": {
     "dark": {
       "accent": null,
@@ -201,79 +268,16 @@
       "thirdForeground": null
     }
   },
-  "canvasWheelBehavior": "zoom",
-  "recordTextSize": "sm",
-  "editorModel": "",
-  "previewTheme": "github",
-  "canvasMinimapVisible": true,
-  "agentSystemPromptExtension": "",
-  "gitlabInstanceType": "gitlab.com",
-  "showSourceLineNumbers": true,
-  "placeholderModel": "",
-  "fileManagerTextSize": "sm",
-  "darkMode": "system",
-  "completionModel": "note-gen-chat",
-  "imageMethodModel": "",
-  "editorContentWidth": "full",
-  "recordSaveTargetMode": "current",
-  "recordSortMode": "newest",
-  "webSearch.nativeEnabled": true,
-  "canvasDefaultZoom": 1,
-  "canvasGridGap": 20,
-  "markDescModel": "note-gen-chat",
-  "webSearch.basicEnabled": true,
-  "commitModel": "note-gen-chat",
-  "embeddingModel": "note-gen-embedding",
-  "showEditorUndoRedo": true,
-  "primaryModel": "note-gen-chat",
-  "canvasManagerViewMode": "grid",
-  "textToSpeechMode": "auto",
-  "recordViewMode": "list",
-  "codeTheme": "github",
-  "webSearch.provider": "auto",
-  "outlinePlacement": "editor",
-  "showMobileEditorToolbar": true,
+  "autoUpdate": true,
+  "rerankingModel": "",
   "webSearch.thirdPartyEnabled": true,
+  "canvasInsertBehavior": "select",
+  "webSearch.nativeEnabled": true,
+  "showEditorStats": true,
+  "textToSpeechMode": "auto",
   "webSearch.enabled": true,
-  "recordToolbarConfig": [
-    {
-      "enabled": true,
-      "id": "text",
-      "order": 0
-    },
-    {
-      "enabled": true,
-      "id": "recording",
-      "order": 1
-    },
-    {
-      "enabled": true,
-      "id": "scan",
-      "order": 2
-    },
-    {
-      "enabled": true,
-      "id": "image",
-      "order": 3
-    },
-    {
-      "enabled": true,
-      "id": "link",
-      "order": 4
-    },
-    {
-      "enabled": true,
-      "id": "file",
-      "order": 5
-    },
-    {
-      "enabled": true,
-      "id": "todo",
-      "order": 6
-    }
-  ],
-  "canvasGridStyle": "dots",
-  "audioModel": "",
+  "canvasGridVisible": true,
+  "recordTextSize": "sm",
   "promptList": [
     {
       "content": "请你扮演一个笔记软件的智能助手，可以参考记录内容，使用 markdown 语法，回答用户的问题。",
@@ -281,9 +285,5 @@
       "isDefault": true,
       "title": "写作助手"
     }
-  ],
-  "language": "简体中文",
-  "enableOutline": false,
-  "githubCustomImageRepo": "",
-  "speechToTextMode": "auto"
+  ]
 }
