@@ -176,7 +176,7 @@
   "markDescModel": "note-gen-chat",
   "jsdelivr": true,
   "editorViewMode": "visual",
-  "primaryModel": "d008b22a-c2b7-452b-8125-aed389111207",
+  "primaryModel": "note-gen-chat",
   "giteaInstanceType": "gitea.com",
   "showMobileEditorToolbar": true,
   "canvasGridStyle": "dots",
