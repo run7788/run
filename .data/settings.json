@@ -1,6 +1,18 @@
 {
-  "fixedRecordTagId": null,
-  "webSearch.provider": "auto",
+  "canvasSnapToGrid": false,
+  "canvasManagerViewMode": "grid",
+  "showEditorUndoRedo": true,
+  "autoUpdate": true,
+  "outlinePlacement": "editor",
+  "jsdelivr": true,
+  "enableImageRecognition": true,
+  "darkMode": "system",
+  "outlinePosition": "right",
+  "recordCompletionBehavior": "highlight",
+  "audioModel": "",
+  "editorContentWidth": "full",
+  "editorLineHeight": "comfortable",
+  "sttModel": "note-gen-free-note-gen-stt",
   "recommendedSkillsCache": {
     "content": {
       "schemaVersion": 1,
@@ -113,21 +125,6 @@
     },
     "versionCode": 101
   },
-  "editorSourceWrap": true,
-  "commitModel": "note-gen-chat",
-  "enableOutline": false,
-  "canvasDefaultZoom": 1,
-  "canvasManagerViewMode": "grid",
-  "recordCompletionBehavior": "highlight",
-  "outlinePlacement": "editor",
-  "fileManagerTextSize": "sm",
-  "completionModel": "note-gen-chat",
-  "agentSystemPromptExtension": "",
-  "darkMode": "system",
-  "speechToTextMode": "auto",
-  "wikiSemanticSearchEnabled": false,
-  "recordSaveTargetMode": "current",
-  "canvasManagerSortMode": "updated",
   "recordToolbarConfig": [
     {
       "enabled": true,
@@ -165,63 +162,8 @@
       "order": 6
     }
   ],
-  "canvasWheelBehavior": "zoom",
-  "ragGlobalSemanticSearchEnabled": false,
-  "canvasGridGap": 20,
-  "githubCustomImageRepo": "",
-  "gitlabCustomUrl": "",
-  "enableImageRecognition": true,
-  "showSourceLineNumbers": true,
-  "sttModel": "note-gen-free-note-gen-stt",
-  "markDescModel": "note-gen-chat",
-  "jsdelivr": true,
-  "editorViewMode": "visual",
-  "primaryModel": "note-gen-chat",
-  "giteaInstanceType": "gitea.com",
+  "fixedRecordTagId": null,
   "showMobileEditorToolbar": true,
-  "canvasGridStyle": "dots",
-  "webSearch.basicEnabled": true,
-  "templateList": [
-    {
-      "content": "整理成一篇详细完整的笔记。\n满足以下格式要求：\n- 如果是代码，必须完整保留，不要随意生成。\n- 文字复制的内容尽量不要修改，只处理格式化后的内容。",
-      "id": "0",
-      "range": "all",
-      "status": true,
-      "title": "笔记"
-    },
-    {
-      "content": "最近一周的记录整理成一篇周报，将每条记录形成一句总结，每条不超过50字。",
-      "id": "1",
-      "range": "week",
-      "status": true,
-      "title": "周报"
-    }
-  ],
-  "gitlabInstanceType": "gitlab.com",
-  "placeholderModel": "",
-  "audioModel": "",
-  "codeTheme": "github",
-  "editorContentWidth": "full",
-  "language": "简体中文",
-  "canvasSnapToGrid": false,
-  "webSearch.providerOrder": [
-    "tavily",
-    "brave",
-    "exa",
-    "zhipu",
-    "keenable"
-  ],
-  "recordSortMode": "newest",
-  "previewTheme": "github",
-  "editorModel": "",
-  "showEditorUndoRedo": true,
-  "embeddingModel": "note-gen-embedding",
-  "editorLineHeight": "comfortable",
-  "recordViewMode": "list",
-  "outlinePosition": "right",
-  "imageMethodModel": "",
-  "giteaCustomUrl": "",
-  "canvasMinimapVisible": true,
   "customThemeColors": {
     "dark": {
       "accent": null,
@@ -268,16 +210,38 @@
       "thirdForeground": null
     }
   },
-  "autoUpdate": true,
-  "rerankingModel": "",
-  "webSearch.thirdPartyEnabled": true,
+  "speechToTextMode": "auto",
+  "gitlabInstanceType": "gitlab.com",
+  "recordViewMode": "list",
+  "recordSaveTargetMode": "current",
+  "editorViewMode": "visual",
+  "agentSystemPromptExtension": "",
+  "canvasManagerSortMode": "updated",
+  "embeddingModel": "note-gen-embedding",
   "canvasInsertBehavior": "select",
-  "webSearch.nativeEnabled": true,
-  "showEditorStats": true,
+  "canvasGridGap": 20,
+  "language": "简体中文",
+  "webSearch.providerOrder": [
+    "brave",
+    "tavily",
+    "exa",
+    "zhipu",
+    "keenable"
+  ],
   "textToSpeechMode": "auto",
-  "webSearch.enabled": true,
+  "canvasGridStyle": "dots",
+  "editorModel": "",
+  "completionModel": "note-gen-chat",
+  "codeTheme": "github",
+  "placeholderModel": "",
+  "githubCustomImageRepo": "",
   "canvasGridVisible": true,
+  "rerankingModel": "",
+  "canvasMinimapVisible": true,
   "recordTextSize": "sm",
+  "webSearch.thirdPartyEnabled": true,
+  "webSearch.enabled": true,
+  "imageMethodModel": "",
   "promptList": [
     {
       "content": "请你扮演一个笔记软件的智能助手，可以参考记录内容，使用 markdown 语法，回答用户的问题。",
@@ -285,5 +249,39 @@
       "isDefault": true,
       "title": "写作助手"
     }
-  ]
+  ],
+  "wikiSemanticSearchEnabled": false,
+  "enableOutline": false,
+  "webSearch.nativeEnabled": true,
+  "recordSortMode": "newest",
+  "previewTheme": "github",
+  "canvasDefaultZoom": 1,
+  "canvasWheelBehavior": "zoom",
+  "webSearch.basicEnabled": true,
+  "commitModel": "note-gen-chat",
+  "fileManagerTextSize": "sm",
+  "showEditorStats": true,
+  "templateList": [
+    {
+      "content": "整理成一篇详细完整的笔记。\n满足以下格式要求：\n- 如果是代码，必须完整保留，不要随意生成。\n- 文字复制的内容尽量不要修改，只处理格式化后的内容。",
+      "id": "0",
+      "range": "all",
+      "status": true,
+      "title": "笔记"
+    },
+    {
+      "content": "最近一周的记录整理成一篇周报，将每条记录形成一句总结，每条不超过50字。",
+      "id": "1",
+      "range": "week",
+      "status": true,
+      "title": "周报"
+    }
+  ],
+  "webSearch.provider": "auto",
+  "markDescModel": "note-gen-chat",
+  "primaryModel": "note-gen-chat",
+  "editorSourceWrap": true,
+  "gitlabCustomUrl": "",
+  "ragGlobalSemanticSearchEnabled": false,
+  "showSourceLineNumbers": true
 }
