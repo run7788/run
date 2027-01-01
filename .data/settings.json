@@ -1,62 +1,13 @@
 {
-  "editorModel": "",
-  "outlinePlacement": "editor",
-  "canvasGridGap": 20,
-  "canvasWheelBehavior": "zoom",
-  "canvasGridStyle": "dots",
-  "enableOutline": false,
-  "recordSortMode": "newest",
-  "enableImageRecognition": true,
+  "canvasInsertBehavior": "select",
+  "codeTheme": "github",
+  "commitModel": "note-gen-chat",
+  "showEditorUndoRedo": true,
+  "webSearch.basicEnabled": true,
+  "wikiSemanticSearchEnabled": false,
   "agentSystemPromptExtension": "",
-  "placeholderModel": "",
-  "gitlabCustomUrl": "",
-  "recordToolbarConfig": [
-    {
-      "enabled": true,
-      "id": "text",
-      "order": 0
-    },
-    {
-      "enabled": true,
-      "id": "recording",
-      "order": 1
-    },
-    {
-      "enabled": true,
-      "id": "scan",
-      "order": 2
-    },
-    {
-      "enabled": true,
-      "id": "image",
-      "order": 3
-    },
-    {
-      "enabled": true,
-      "id": "link",
-      "order": 4
-    },
-    {
-      "enabled": true,
-      "id": "file",
-      "order": 5
-    },
-    {
-      "enabled": true,
-      "id": "todo",
-      "order": 6
-    }
-  ],
-  "webSearch.provider": "auto",
-  "primaryModel": "note-gen-chat",
-  "sttModel": "note-gen-free-note-gen-stt",
-  "webSearch.providerOrder": [
-    "brave",
-    "tavily",
-    "exa",
-    "zhipu",
-    "keenable"
-  ],
+  "imageGenerationSize": "auto",
+  "writingFocusMode": false,
   "templateList": [
     {
       "content": "整理成一篇详细完整的笔记。\n满足以下格式要求：\n- 如果是代码，必须完整保留，不要随意生成。\n- 文字复制的内容尽量不要修改，只处理格式化后的内容。",
@@ -73,48 +24,43 @@
       "title": "周报"
     }
   ],
-  "imageMethodModel": "",
-  "canvasManagerSortMode": "updated",
-  "githubCustomImageRepo": "",
-  "recordSaveTargetMode": "current",
-  "editorLineHeight": "comfortable",
-  "previewTheme": "github",
-  "completionModel": "note-gen-chat",
-  "canvasDefaultZoom": 1,
-  "webSearch.thirdPartyEnabled": true,
-  "showMobileEditorToolbar": true,
-  "textToSpeechMode": "auto",
-  "outlinePosition": "right",
-  "canvasManagerViewMode": "grid",
-  "editorContentWidth": "full",
-  "autoUpdate": true,
-  "showSourceLineNumbers": true,
-  "gitlabInstanceType": "gitlab.com",
-  "canvasMinimapVisible": true,
-  "ragGlobalSemanticSearchEnabled": false,
-  "canvasSnapToGrid": false,
-  "promptList": [
-    {
-      "content": "请你扮演一个笔记软件的智能助手，可以参考记录内容，使用 markdown 语法，回答用户的问题。",
-      "id": "0",
-      "isDefault": true,
-      "title": "写作助手"
-    }
-  ],
-  "codeTheme": "github",
-  "recordCompletionBehavior": "highlight",
-  "canvasGridVisible": true,
-  "fixedRecordTagId": null,
-  "editorSourceWrap": true,
-  "markDescModel": "note-gen-chat",
-  "webSearch.nativeEnabled": true,
-  "recordViewMode": "list",
+  "editorModel": "",
+  "webSearch.enabled": true,
   "rerankingModel": "",
-  "fileManagerTextSize": "sm",
-  "showEditorUndoRedo": true,
-  "showEditorStats": true,
-  "darkMode": "system",
-  "recordTextSize": "sm",
+  "editorContentWidth": "full",
+  "enableImageRecognition": true,
+  "textToSpeechMode": "auto",
+  "recordViewMode": "list",
+  "showSelectionToolbar": true,
+  "outlinePlacement": "editor",
+  "recordSaveTargetMode": "current",
+  "placeholderModel": "",
+  "imagePreferences": {
+    "agent": true,
+    "background": "auto",
+    "canvas": "insert",
+    "confirm": true,
+    "count": "1",
+    "directory": "",
+    "editModel": "",
+    "enhance": false,
+    "format": "auto",
+    "history": true,
+    "keepOriginal": true,
+    "language": "auto",
+    "naming": "uuid",
+    "negative": "",
+    "note": "ask",
+    "prefix": "",
+    "quality": "auto",
+    "resolution": "auto",
+    "storage": "canvasFolder",
+    "style": "auto",
+    "upload": false,
+    "useNote": true
+  },
+  "editorSourceWrap": true,
+  "autoUpdate": true,
   "customThemeColors": {
     "dark": {
       "accent": null,
@@ -161,127 +107,105 @@
       "thirdForeground": null
     }
   },
-  "language": "简体中文",
-  "commitModel": "note-gen-chat",
-  "recommendedSkillsCache": {
-    "content": {
-      "schemaVersion": 1,
-      "skills": [
-        {
-          "author": "op7418",
-          "description": {
-            "en": "Polish Chinese articles by removing filler, repetition, and formulaic phrasing while preserving meaning and voice.",
-            "zh": "清理中文文章中的套话、重复和模板化表达，保留原意与作者语气。"
-          },
-          "id": "humanizer-zh",
-          "name": {
-            "en": "Natural Chinese Editing",
-            "zh": "中文自然润色"
-          },
-          "sourceUrl": "https://github.com/op7418/Humanizer-zh/tree/f4518a8eab97b8bfebc66a89d34320a89bef6930"
-        },
-        {
-          "author": "Anthropic",
-          "description": {
-            "en": "Develop proposals, guides, and technical documents through context gathering, structured drafting, and revision.",
-            "zh": "通过补充背景、梳理结构和逐节修改，协作完成方案、说明和技术文档。"
-          },
-          "id": "doc-coauthoring",
-          "name": {
-            "en": "Document Coauthoring",
-            "zh": "文档共创"
-          },
-          "sourceUrl": "https://github.com/anthropics/skills/tree/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/doc-coauthoring"
-        },
-        {
-          "author": "Anthropic",
-          "description": {
-            "en": "Read, edit, merge, split, and create PDFs, with form filling, OCR, and page previews. Requires a desktop runtime environment.",
-            "zh": "读取、编辑、合并、拆分和创建 PDF，支持表单填写、OCR 与页面预览；需桌面运行环境。"
-          },
-          "id": "pdf",
-          "name": {
-            "en": "PDF Documents",
-            "zh": "PDF 文档处理"
-          },
-          "sourceUrl": "https://github.com/anthropics/skills/tree/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/pdf"
-        },
-        {
-          "author": "Anthropic",
-          "description": {
-            "en": "Create, read, and edit Word documents, work with comments and tracked changes, and convert to PDF for layout review. Requires a desktop runtime environment.",
-            "zh": "创建、读取和编辑 Word 文档，处理批注与修订，并转换为 PDF 检查版式；需桌面运行环境。"
-          },
-          "id": "docx",
-          "name": {
-            "en": "Word Documents",
-            "zh": "Word 文档处理"
-          },
-          "sourceUrl": "https://github.com/anthropics/skills/tree/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/docx"
-        },
-        {
-          "author": "Affaan Mustafa / ECC",
-          "description": {
-            "en": "Turn notes, transcripts, and research into articles with clear outlines, grounded evidence, and a consistent author voice.",
-            "zh": "把笔记、转录稿和研究素材整理成文章，完善提纲、论据与段落节奏，并参考示例保持作者语气。"
-          },
-          "id": "article-writing",
-          "name": {
-            "en": "Long-form Article Writing",
-            "zh": "中文长文写作"
-          },
-          "sourceUrl": "https://github.com/affaan-m/ECC/tree/f3904009440af24f00617343910ee89714df8be3/docs/zh-CN/skills/article-writing"
-        },
-        {
-          "author": "Softaworks",
-          "description": {
-            "en": "Structure emails, status updates, and meeting communications for the audience, with clear purpose and next steps.",
-            "zh": "整理邮件、工作汇报和会议沟通，按读者背景调整结构、重点与表达。"
-          },
-          "id": "professional-communication",
-          "name": {
-            "en": "Professional Communication",
-            "zh": "职场沟通写作"
-          },
-          "sourceUrl": "https://github.com/softaworks/agent-toolkit/tree/3027f20f3181758385a1bb8c022d4041dfb4de84/skills/professional-communication"
-        },
-        {
-          "author": "Composio",
-          "description": {
-            "en": "Review communication, questioning, and listening patterns in existing meeting transcripts, with examples and improvement suggestions.",
-            "zh": "分析已有会议转写中的表达、提问和倾听方式，结合原文提出沟通改进建议。"
-          },
-          "id": "meeting-insights-analyzer",
-          "name": {
-            "en": "Meeting Communication Review",
-            "zh": "会议沟通复盘"
-          },
-          "sourceUrl": "https://github.com/ComposioHQ/awesome-claude-skills/tree/be2a406907dbc61b73e6827ded415c96139d13a2/meeting-insights-analyzer"
-        },
-        {
-          "author": "Corey Haines",
-          "description": {
-            "en": "Write product descriptions, page headlines, and calls to action based on audience needs and product context.",
-            "zh": "根据目标读者和产品资料撰写产品介绍、页面标题与行动文案，突出具体价值。"
-          },
-          "id": "copywriting",
-          "name": {
-            "en": "Marketing Copywriting",
-            "zh": "营销文案创作"
-          },
-          "sourceUrl": "https://github.com/coreyhaines31/marketingskills/tree/e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b/skills/copywriting"
-        }
-      ]
-    },
-    "versionCode": 101
-  },
-  "speechToTextMode": "auto",
+  "showImageToolbar": true,
+  "canvasWheelBehavior": "zoom",
+  "sttModel": "note-gen-free-note-gen-stt",
   "editorViewMode": "visual",
+  "language": "简体中文",
+  "showEditorStats": true,
+  "previewTheme": "github",
+  "enableOutline": false,
+  "editorLineHeight": "comfortable",
+  "canvasGridStyle": "dots",
+  "completionModel": "note-gen-chat",
+  "showMobileEditorToolbar": true,
+  "showSourceLineNumbers": true,
+  "imageMethodModel": "",
+  "canvasMinimapVisible": true,
+  "webSearch.provider": "auto",
+  "darkMode": "system",
+  "recordSortMode": "newest",
+  "recordTextSize": "sm",
+  "typewriterMode": false,
+  "canvasGridVisible": true,
+  "recordToolbarConfig": [
+    {
+      "enabled": true,
+      "id": "text",
+      "order": 0
+    },
+    {
+      "enabled": true,
+      "id": "recording",
+      "order": 1
+    },
+    {
+      "enabled": true,
+      "id": "scan",
+      "order": 2
+    },
+    {
+      "enabled": true,
+      "id": "image",
+      "order": 3
+    },
+    {
+      "enabled": true,
+      "id": "link",
+      "order": 4
+    },
+    {
+      "enabled": true,
+      "id": "file",
+      "order": 5
+    },
+    {
+      "enabled": true,
+      "id": "todo",
+      "order": 6
+    }
+  ],
+  "primaryModel": "f33fbaaa-7ab8-4fe9-81a5-8848606d9cb5-d008b22a-c2b7-452b-8125-aed389111207",
+  "canvasManagerSortMode": "updated",
+  "speechToTextMode": "auto",
+  "enableSlashCommand": true,
+  "canvasDefaultZoom": 1,
+  "showTableToolbar": true,
+  "promptList": [
+    {
+      "content": "请你扮演一个笔记软件的智能助手，可以参考记录内容，使用 markdown 语法，回答用户的问题。",
+      "id": "0",
+      "isDefault": true,
+      "title": "写作助手"
+    }
+  ],
+  "recordCompletionBehavior": "highlight",
+  "markDescModel": "note-gen-chat",
+  "fixedRecordTagId": null,
+  "autoLinkOpenContent": true,
+  "webSearch.nativeEnabled": true,
+  "outlinePosition": "right",
+  "githubCustomImageRepo": "",
+  "gitlabInstanceType": "gitlab.com",
+  "autoConversationTitle": true,
   "jsdelivr": true,
-  "embeddingModel": "note-gen-embedding",
-  "wikiSemanticSearchEnabled": false,
-  "webSearch.basicEnabled": true,
-  "webSearch.enabled": true,
   "audioModel": "",
-  "canvasInsertBehavior": "select"
+  "ragGlobalSemanticSearchEnabled": false,
+  "embeddingModel": "note-gen-embedding",
+  "webSearch.providerOrder": [
+    "brave",
+    "tavily",
+    "exa",
+    "zhipu",
+    "keenable"
+  ],
+  "canvasSnapToGrid": false,
+  "imageGenerationModel": "",
+  "showBlockHandle": true,
+  "canvasManagerViewMode": "grid",
+  "dictationMode": "auto",
+  "canvasGridGap": 20,
+  "fileManagerTextSize": "sm",
+  "webSearch.thirdPartyEnabled": true,
+  "gitlabCustomUrl": ""
 }
